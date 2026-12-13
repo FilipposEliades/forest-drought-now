@@ -1,0 +1,23 @@
+{
+ "start": "2026-11-30",
+ "end": "2026-12-06",
+ "made": "2026-12-13T16:07Z",
+ "classes": {
+  "0": "normal",
+  "1": "hot",
+  "2": "dry",
+  "3": "hot and dry",
+  "255": "no data"
+ },
+ "png": "grey value = class x 60; 255 = no data",
+ "hot": "7-day mean of the daily maximum temperature as high as in at most 6 of the 30 years 1991-2020 on the same days (ERA5-Land)",
+ "dry": "soil water 0-100 cm as low as in at most 6 of the 30 years 1991-2020 on the same days (ERA5-Land)",
+ "grid": "1/12 degree, 4320 x 1633, top edge 78.0833 N, left edge 180 W",
+ "source": "ERA5-Land (Copernicus Climate Change Service, ECMWF), through Google Earth Engine",
+ "share_of_land_percent": {
+  "normal": 44.0,
+  "hot": 28.0,
+  "dry": 14.0,
+  "hot_and_dry": 13.9
+ }
+}
