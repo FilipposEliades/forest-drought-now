@@ -6,7 +6,7 @@ on:
   workflow_dispatch: {}      # the "Run workflow" button, to run it by hand
 
 permissions:
-  contents: write            # to save the new map in docs/
+  contents: write            # to save the new maps in docs/
 
 concurrency:
   group: now
@@ -26,13 +26,23 @@ jobs:
       - name: Install
         run: pip install earthengine-api==1.7.24 numpy==2.4.4 pillow==12.2.0
 
-      - name: Make the map
+      - name: Make the map of the last 7 days
+        id: now
+        continue-on-error: true
         env:
           EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
           EE_PROJECT: ${{ secrets.EE_PROJECT }}
         run: python make_now.py docs
 
-      - name: Publish it
+      - name: Make the map of drought pressure, last 6 months
+        id: pressure
+        continue-on-error: true
+        env:
+          EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+        run: python make_pressure.py docs
+
+      - name: Publish them
         run: |
           git config user.name "forest-drought-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -40,6 +50,12 @@ jobs:
           if git diff --cached --quiet; then
             echo "No new map today."
           else
-            git commit -m "Map of $(date -u +%F)"
+            git commit -m "Maps of $(date -u +%F)"
             git push
           fi
+
+      - name: Say so if a map failed
+        if: steps.now.outcome == 'failure' || steps.pressure.outcome == 'failure'
+        run: |
+          echo "One of the maps failed; see the steps above."
+          exit 1
