@@ -1,0 +1,23 @@
+{
+ "first_month": "2026-06",
+ "last_month": "2026-11",
+ "made": "2026-12-13T19:41Z",
+ "classes": {
+  "0": "no pressure",
+  "1": "dry",
+  "2": "hot and dry",
+  "3": "hot and very dry",
+  "255": "no data"
+ },
+ "png": "grey value = class x 60; 255 = no data",
+ "dry": "rain minus potential evaporation over the 6 months as low as in at most 5 of the 30 years 1991-2020 (very dry: at most 3)",
+ "hot": "mean air temperature of the last 3 of the 6 months as high as in at most 10 of the 30 years",
+ "grid": "1/12 degree, 4320 x 1633, top edge 78.0833 N, left edge 180 W",
+ "source": "ERA5-Land monthly aggregates (Copernicus Climate Change Service, ECMWF), through Google Earth Engine",
+ "share_of_land_percent": {
+  "no_pressure": 61.2,
+  "dry": 1.5,
+  "hot_and_dry": 6.7,
+  "hot_and_very_dry": 30.6
+ }
+}
